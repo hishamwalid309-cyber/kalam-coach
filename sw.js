@@ -1,4 +1,4 @@
-const CACHE = 'kalam-coach-v1';
+const CACHE = 'kalam-coach-v2';
 const ASSETS = ['./', './index.html', './app.js', './stories.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png'];
 self.addEventListener('install', e => {
