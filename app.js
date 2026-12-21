@@ -12,6 +12,11 @@ function toast(msg) {
   clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2200);
 }
 function vibrate(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} }
+function makeBtn(el, fn) {
+  el.setAttribute('role', 'button'); el.tabIndex = 0;
+  el.addEventListener('click', fn);
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } });
+}
 
 /* ---------- إحصائيات ---------- */
 const STAT_KEY = 'kc_stats_v1';
@@ -70,7 +75,7 @@ function renderExList() {
       <div><h4>${e.title}</h4><p>${e.desc}</p></div>
       <div class="arrow">‹</div>
     </div>`).join('');
-  $$('#exList [data-open]').forEach(el => el.addEventListener('click', () => openEx(el.dataset.open)));
+  $$('#exList [data-open]').forEach(el => makeBtn(el, () => openEx(el.dataset.open)));
 }
 function openEx(id) {
   const ex = EX.find(e => e.id === id); if (!ex) return;
@@ -79,7 +84,7 @@ function openEx(id) {
   show('run');
   ex.run($('#runStage'));
 }
-$$('[data-open]').forEach(el => el.addEventListener('click', () => openEx(el.dataset.open)));
+$$('[data-open]').forEach(el => makeBtn(el, () => openEx(el.dataset.open)));
 $('#runBack').addEventListener('click', () => { cleanupRun(); show('ex'); });
 let runTimers = [];
 function clearTimers() { runTimers.forEach(t => clearInterval(t)); runTimers = []; }
@@ -427,7 +432,7 @@ function renderStories() {
       <div><h4>${s.name}</h4><small>${s.field || ''}</small></div>
       <div class="arrow">‹</div>
     </div>`).join('') || '<div class="card">مفيش قصص.</div>';
-  $$('#storyList [data-story]').forEach(el => el.addEventListener('click', () => openStory(el.dataset.story)));
+  $$('#storyList [data-story]').forEach(el => makeBtn(el, () => openStory(el.dataset.story)));
 }
 function openStory(id) {
   const s = getStories().find(x => x.id === id); if (!s) return;
