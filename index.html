@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=5">
+<title>مدرّب الكلام</title>
+<meta name="description" content="مساحة عربية هادية لتمرين الكلام والتغلّب على التأتأة.">
+<meta name="theme-color" content="#08080a">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="مدرّب الكلام">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+:root{
+  --bg:#08080a; --bg2:#0f0f13; --card:rgba(255,255,255,.045);
+  --line:rgba(212,175,55,.20); --gold:#d4af37; --gold2:#f3d98b; --gold3:#8f7420;
+  --text:#f4f1e8; --muted:#9b968a; --ok:#6fcf97; --warn:#e0a94a;
+  --r:18px; --safe:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(120% 70% at 50% -10%, rgba(212,175,55,.13), transparent 60%),
+    radial-gradient(90% 60% at 90% 110%, rgba(212,175,55,.07), transparent 60%),
+    var(--bg);
+  color:var(--text);
+  font-family:"Noto Kufi Arabic","Cairo","Tajawal","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.65; min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+.app{max-width:600px;margin:0 auto;padding:0 16px calc(96px + var(--safe));}
+/* topbar */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 2px 10px;}
+.brand{display:flex;align-items:center;gap:12px;user-select:none}
+.logo{
+  width:44px;height:44px;border-radius:14px;display:grid;place-items:center;
+  background:linear-gradient(160deg,#1a1710,#0d0d10);
+  border:1px solid var(--line); color:var(--gold2); font-size:24px; font-weight:700;
+  box-shadow:0 0 24px rgba(212,175,55,.13) inset, 0 6px 18px rgba(0,0,0,.5);
+}
+.brand h1{font-size:19px;margin:0;letter-spacing:.2px;
+  background:linear-gradient(90deg,#f7e6b0,#d4af37 60%,#a8871f);
+  -webkit-background-clip:text;background-clip:text;color:transparent;}
+.brand p{margin:0;font-size:11.5px;color:var(--muted)}
+.icon-btn{
+  background:var(--card);color:var(--gold2);border:1px solid var(--line);
+  border-radius:12px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer
+}
+/* screens */
+.screen{display:none;animation:fade .28s ease both}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2.sect{font-size:15px;color:var(--gold2);margin:22px 4px 10px;font-weight:600;letter-spacing:.3px}
+.card{
+  background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+  border:1px solid var(--line); border-radius:var(--r); padding:16px;
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+.hero{
+  position:relative;overflow:hidden;padding:22px 18px;border-radius:22px;
+  border:1px solid rgba(212,175,55,.32);
+  background:linear-gradient(150deg,rgba(212,175,55,.16),rgba(255,255,255,.03) 45%,rgba(255,255,255,.01));
+}
+.hero:after{content:"";position:absolute;inset:auto -30% -60% auto;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle,rgba(212,175,55,.22),transparent 70%);pointer-events:none}
+.hero h3{margin:0 0 6px;font-size:20px}
+.hero p{margin:0 0 14px;color:#cfc9b8;font-size:13.5px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{
+  border:none;border-radius:14px;padding:12px 18px;font:inherit;font-size:14.5px;font-weight:600;
+  cursor:pointer;transition:transform .12s ease,filter .2s;
+}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:linear-gradient(135deg,#f6e2a6,#d4af37 55%,#b08d24);color:#1a1405;
+  box-shadow:0 8px 22px rgba(212,175,55,.25)}
+.btn-ghost{background:rgba(255,255,255,.05);color:var(--text);border:1px solid var(--line)}
+.btn-sm{padding:9px 13px;font-size:13px;border-radius:11px}
+.btn-danger{background:rgba(220,80,80,.14);color:#ffb3b3;border:1px solid rgba(220,80,80,.35)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{
+  background:linear-gradient(165deg,rgba(255,255,255,.06),rgba(255,255,255,.015));
+  border:1px solid var(--line);border-radius:16px;padding:14px 12px;text-align:center;cursor:pointer;
+  transition:transform .12s,border-color .2s;
+}
+.tile:active{transform:scale(.97)}
+.tile .ico{font-size:22px;display:block;margin-bottom:6px;color:var(--gold2)}
+.tile b{display:block;font-size:13.5px;font-weight:600}
+.tile small{color:var(--muted);font-size:11px;line-height:1.4;display:block;margin-top:3px}
+/* exercise list */
+.ex-card{display:flex;align-items:center;gap:14px;margin-bottom:12px;cursor:pointer}
+.ex-card .ring{
+  width:48px;height:48px;border-radius:14px;flex:0 0 auto;display:grid;place-items:center;
+  background:rgba(212,175,55,.10);border:1px solid rgba(212,175,55,.28);color:var(--gold2);font-size:21px
+}
+.ex-card h4{margin:0 0 3px;font-size:15px}
+.ex-card p{margin:0;color:var(--muted);font-size:12.5px}
+.ex-card .arrow{color:var(--gold);font-size:18px;margin-inline-start:auto;opacity:.7}
+/* exercise runner */
+.stage{min-height:52vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center}
+.orb{
+  width:200px;height:200px;border-radius:50%;display:grid;place-items:center;position:relative;
+  background:radial-gradient(circle at 40% 35%,rgba(243,217,139,.35),rgba(212,175,55,.12) 55%,rgba(212,175,55,.02) 75%);
+  border:1px solid rgba(212,175,55,.45);
+  box-shadow:0 0 60px rgba(212,175,55,.18), inset 0 0 40px rgba(212,175,55,.12);
+  transition:transform 1s cubic-bezier(.4,0,.5,1), box-shadow 1s;
+}
+.orb span{font-size:15px;color:#f3e6c4;letter-spacing:.5px}
+.orb .count{font-size:40px;font-weight:700;color:#fbf1d2;display:block;line-height:1}
+.mono{font-variant-numeric:tabular-nums}
+.beat{
+  width:120px;height:120px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle,rgba(212,175,55,.28),transparent 70%);
+  border:1px solid rgba(212,175,55,.35);transition:transform .09s ease-out, background .09s;
+}
+.beat.hit{transform:scale(1.22);background:radial-gradient(circle,rgba(243,217,139,.55),transparent 72%)}
+.passage{
+  font-size:19px;line-height:2.1;color:#efe9d8;max-width:520px;padding:14px 16px;
+  border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)
+}
+.passage b{color:var(--gold2);background:rgba(212,175,55,.14);border-radius:6px;padding:0 3px}
+.hint{color:var(--muted);font-size:13px;max-width:420px}
+.big-num{font-size:44px;font-weight:700;color:var(--gold2);line-height:1}
+.stepper{display:flex;gap:6px;justify-content:center;margin:6px 0}
+.stepper i{width:22px;height:4px;border-radius:3px;background:rgba(255,255,255,.14)}
+.stepper i.on{background:linear-gradient(90deg,#f3d98b,#d4af37)}
+/* stories */
+.story-item{display:flex;gap:12px;align-items:center;margin-bottom:10px;cursor:pointer;padding:13px 14px}
+.story-item .av{
+  width:42px;height:42px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+  background:linear-gradient(160deg,rgba(212,175,55,.22),rgba(212,175,55,.05));
+  border:1px solid rgba(212,175,55,.3);color:var(--gold2);font-weight:700;font-size:16px
+}
+.story-item h4{margin:0;font-size:14.5px}
+.story-item small{color:var(--muted);font-size:12px}
+.badge{display:inline-block;font-size:11px;color:var(--gold2);background:rgba(212,175,55,.12);
+  border:1px solid rgba(212,175,55,.25);border-radius:999px;padding:2px 9px;margin-bottom:10px}
+.story-body{font-size:15.5px;line-height:1.95;color:#eae5d7}
+.helped{background:rgba(111,207,151,.07);border:1px solid rgba(111,207,151,.22);border-radius:14px;padding:14px;margin-top:14px}
+.helped b{color:#9ee6bb;display:block;margin-bottom:4px;font-size:13.5px}
+.src{display:inline-block;margin-top:14px;font-size:12.5px;color:var(--gold2);text-decoration:none;border-bottom:1px dashed rgba(212,175,55,.5);padding-bottom:2px}
+/* progress */
+.stat{text-align:center;padding:14px 10px}
+.stat b{display:block;font-size:26px;color:var(--gold2);line-height:1.2}
+.stat small{color:var(--muted);font-size:11.5px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:110px;margin-top:14px}
+.bars .b{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.bars .b i{width:100%;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,#f3d98b,#b08d24);min-height:4px;display:block}
+.bars .b small{font-size:10px;color:var(--muted)}
+.list-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13.5px}
+.list-row:last-child{border-bottom:none}
+.list-row span:last-child{color:var(--gold2);font-weight:600}
+/* tabbar */
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  display:flex;justify-content:space-around;
+  padding:8px 8px calc(8px + var(--safe));
+  background:rgba(10,10,13,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-top:1px solid rgba(212,175,55,.16);
+}
+.tab{background:none;border:none;color:#7f7b71;font:inherit;font-size:11px;display:flex;flex-direction:column;
+  align-items:center;gap:3px;padding:6px 12px;border-radius:12px;cursor:pointer;transition:color .2s}
+.tab i{font-style:normal;font-size:19px;line-height:1}
+.tab.active{color:var(--gold2)}
+.tab.active i{filter:drop-shadow(0 0 8px rgba(212,175,55,.5))}
+/* modal + toast */
+.modal{position:fixed;inset:0;z-index:60;display:none;place-items:center;padding:20px;
+  background:rgba(4,4,6,.82);backdrop-filter:blur(8px)}
+.modal.open{display:grid}
+.modal .box{width:100%;max-width:380px;background:linear-gradient(165deg,#141419,#0b0b0e);
+  border:1px solid rgba(212,175,55,.28);border-radius:20px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:5px}
+.field input,.field textarea,.field select{
+  width:100%;padding:11px 12px;border-radius:12px;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.1);color:var(--text);font:inherit;font-size:14px
+}
+.field textarea{min-height:110px;resize:vertical;line-height:1.7}
+.field input:focus,.field textarea:focus{outline:none;border-color:rgba(212,175,55,.55)}
+#toast{position:fixed;bottom:calc(92px + var(--safe));left:50%;transform:translate(-50%,20px);z-index:80;
+  background:rgba(20,20,25,.96);border:1px solid rgba(212,175,55,.35);color:#f4f1e8;
+  padding:10px 18px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:.25s}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.small-note{font-size:11.5px;color:#7d786e;text-align:center;margin:26px 0 6px;line-height:1.7}
+.rec-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.rec-item:last-child{border-bottom:none}
+.rec-item audio{flex:1;height:34px;filter:invert(.92) hue-rotate(180deg)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}
+.chip{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#cfc9b8;
+  border-radius:999px;padding:7px 14px;font-size:12.5px;cursor:pointer}
+.chip.on{background:rgba(212,175,55,.18);border-color:rgba(212,175,55,.5);color:#f7e6b0}
+hr.sep{border:none;border-top:1px solid rgba(255,255,255,.07);margin:16px 0}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand" id="brand">
+      <div class="logo">ك</div>
+      <div>
+        <h1>مدرّب الكلام</h1>
+        <p>مساحة هادية لصوتك</p>
+      </div>
+    </div>
+    <button class="icon-btn" id="btnInstall" hidden>تثبيت</button>
+  </header>
+
+  <main>
+    <!-- الرئيسية -->
+    <section class="screen active" id="screen-home">
+      <div class="hero">
+        <h3 id="homeGreet">أهلًا بيك</h3>
+        <p id="homeLine">دقيقتين تمرين النهاردة أحسن من ساعة كلام في دماغك.</p>
+        <div class="row">
+          <button class="btn btn-gold" id="homeStart">ابدأ تمرين سريع</button>
+          <button class="btn btn-ghost" data-nav="ex">كل التمارين</button>
+        </div>
+      </div>
+
+      <h2 class="sect">تمرين النهاردة</h2>
+      <div class="card" id="dailyCard"></div>
+
+      <h2 class="sect">دخول سريع</h2>
+      <div class="grid2">
+        <div class="tile" data-open="breath478"><span class="ico">◍</span><b>تنفّس 4-7-8</b><small>تهدية قبل الكلام</small></div>
+        <div class="tile" data-open="onset"><span class="ico">◐</span><b>بداية ناعمة</b><small>ابدأ الكلمة بهدوء</small></div>
+        <div class="tile" data-open="rhythm"><span class="ico">◔</span><b>قراءة بإيقاع</b><small>مؤقت بطيء</small></div>
+        <div class="tile" data-open="record"><span class="ico">◉</span><b>سجّل صوتك</b><small>واسمعه</small></div>
+      </div>
+
+      <h2 class="sect">من كلامهم</h2>
+      <div class="card" id="homeQuote" style="cursor:pointer"></div>
+
+      <p class="small-note">التطبيق مساحة تدريب ومساندة، ومش بديل عن معالج النطق. كل بياناتك محفوظة على جهازك بس.</p>
+    </section>
+
+    <!-- التمارين -->
+    <section class="screen" id="screen-ex">
+      <h2 class="sect" style="margin-top:8px">التمارين</h2>
+      <div id="exList"></div>
+      <p class="small-note">اختار تمرين وابدأ. مفيش وقت محدد، أهم حاجة الهدوء.</p>
+    </section>
+
+    <!-- شاشة التمرين -->
+    <section class="screen" id="screen-run">
+      <div class="row" style="justify-content:space-between;align-items:center;margin:6px 0 14px">
+        <button class="btn btn-ghost btn-sm" id="runBack">→ رجوع</button>
+        <span style="font-size:13px;color:var(--muted)" id="runTitle"></span>
+      </div>
+      <div class="stage" id="runStage"></div>
+    </section>
+
+    <!-- القصص -->
+    <section class="screen" id="screen-stories">
+      <h2 class="sect" style="margin-top:8px">قصص ناس عاشت نفس الحكاية</h2>
+      <div id="storyList"></div>
+      <p class="small-note">كل قصة متأكدة من مصدر موثوق، واللينك موجود جواها.</p>
+    </section>
+
+    <!-- قصة -->
+    <section class="screen" id="screen-story">
+      <div class="row" style="margin:6px 0 14px">
+        <button class="btn btn-ghost btn-sm" id="storyBack">→ رجوع</button>
+      </div>
+      <div id="storyDetail"></div>
+    </section>
+
+    <!-- تقدّمي -->
+    <section class="screen" id="screen-progress">
+      <h2 class="sect" style="margin-top:8px">تقدّمي</h2>
+      <div class="grid3">
+        <div class="card stat"><b id="stStreak">0</b><small>يوم متتابع</small></div>
+        <div class="card stat"><b id="stSessions">0</b><small>تمرين</small></div>
+        <div class="card stat"><b id="stMinutes">0</b><small>دقيقة</small></div>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--muted)">
+          <span>آخر 7 أيام</span><span id="stWeekTotal"></span>
+        </div>
+        <div class="bars" id="stBars"></div>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <div style="font-size:13px;color:var(--gold2);margin-bottom:4px">تمارين اتعملت</div>
+        <div id="stPerEx"></div>
+      </div>
+      <div class="row" style="margin-top:16px">
+        <button class="btn btn-ghost btn-sm" id="stReset">تصفير الإحصائيات</button>
+      </div>
+      <p class="small-note" id="versionNote">الإصدار 1.0 — بياناتك على جهازك فقط.</p>
+    </section>
+
+    <!-- الأدمن -->
+    <section class="screen" id="screen-admin">
+      <div class="row" style="justify-content:space-between;align-items:center;margin:6px 0 14px">
+        <button class="btn btn-ghost btn-sm" id="adminExit">→ خروج</button>
+        <span style="font-size:13px;color:var(--muted)">إدارة القصص</span>
+      </div>
+      <div class="card">
+        <div style="font-size:13px;color:var(--gold2);margin-bottom:8px">إحصائيات الاستخدام (محلية)</div>
+        <div id="adminStats" style="font-size:13.5px"></div>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <div style="font-size:13px;color:var(--gold2);margin-bottom:10px" id="formTitle">إضافة قصة</div>
+        <div class="field"><label>الاسم</label><input id="fName" placeholder="اسم الشخص"></div>
+        <div class="field"><label>المجال</label><input id="fField" placeholder="مثال: ممثل"></div>
+        <div class="field"><label>القصة</label><textarea id="fStory" placeholder="القصة بالعربي"></textarea></div>
+        <div class="field"><label>إيه اللي ساعد فعلاً</label><textarea id="fHelped" placeholder="اللي ساعده"></textarea></div>
+        <div class="field"><label>لينك المصدر</label><input id="fSource" placeholder="https://" inputmode="url"></div>
+        <div class="field"><label>اسم المصدر</label><input id="fSourceName" placeholder="مثال: Stuttering Foundation"></div>
+        <div class="row">
+          <button class="btn btn-gold btn-sm" id="fSave">حفظ</button>
+          <button class="btn btn-ghost btn-sm" id="fCancel" hidden>إلغاء التعديل</button>
+        </div>
+      </div>
+      <h2 class="sect">القصص (<span id="adminCount">0</span>)</h2>
+      <div id="adminList"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn btn-ghost btn-sm" id="adminRestore">استعادة القصص الأصلية</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar">
+    <button class="tab active" data-nav="home"><i>⌂</i>الرئيسية</button>
+    <button class="tab" data-nav="ex"><i>◎</i>تمارين</button>
+    <button class="tab" data-nav="stories"><i>❝</i>قصص</button>
+    <button class="tab" data-nav="progress"><i>◔</i>تقدّمي</button>
+  </nav>
+</div>
+
+<!-- دخول مخفي -->
+<div class="modal" id="loginModal">
+  <div class="box">
+    <div style="font-size:16px;margin-bottom:14px;color:var(--gold2)">دخول</div>
+    <div class="field"><label>اسم المستخدم</label><input id="lgUser" autocapitalize="none" autocomplete="username"></div>
+    <div class="field"><label>كلمة المرور</label><input id="lgPass" type="password" autocomplete="current-password"></div>
+    <div class="row">
+      <button class="btn btn-gold btn-sm" id="lgGo">دخول</button>
+      <button class="btn btn-ghost btn-sm" id="lgCancel">إلغاء</button>
+    </div>
+    <div id="lgErr" style="color:#ff9b9b;font-size:12.5px;margin-top:10px"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script src="stories.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
