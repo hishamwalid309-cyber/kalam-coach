@@ -1,5 +1,5 @@
-const CACHE = 'kalam-coach-v2';
-const ASSETS = ['./', './index.html', './app.js', './stories.js', './manifest.webmanifest',
+const CACHE = 'kalam-coach-v3';
+const ASSETS = ['./', './index.html', './app.js?v=3', './stories.js?v=3', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
