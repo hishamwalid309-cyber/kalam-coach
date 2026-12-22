@@ -480,35 +480,14 @@ function renderHome() {
 }
 $('#homeStart').addEventListener('click', () => openEx('breath478'));
 
-/* ---------- الأدمن ---------- */
-const ADMIN_USER = 'hisham';
-const ADMIN_PASS = 'hisham500o';
+/* ---------- إدارة القصص (على الجهاز ده بس) ---------- */
 let tapCount = 0, tapTimer = null;
 $('#brand').addEventListener('click', () => {
   tapCount++; clearTimeout(tapTimer);
   tapTimer = setTimeout(() => { tapCount = 0; }, 1400);
-  if (tapCount >= 5) { tapCount = 0; openLogin(); }
+  if (tapCount >= 5) { tapCount = 0; renderAdmin(); show('admin'); }
 });
-function openLogin() {
-  $('#lgUser').value = ''; $('#lgPass').value = ''; $('#lgErr').textContent = '';
-  $('#loginModal').classList.add('open');
-  setTimeout(() => $('#lgUser').focus(), 120);
-}
-$('#lgCancel').addEventListener('click', () => $('#loginModal').classList.remove('open'));
-$('#lgGo').addEventListener('click', tryLogin);
-$('#lgPass').addEventListener('keydown', e => { if (e.key === 'Enter') tryLogin(); });
-function tryLogin() {
-  const u = ($('#lgUser').value || '').trim().toLowerCase();
-  const p = $('#lgPass').value || '';
-  if (u === ADMIN_USER && p === ADMIN_PASS) {
-    sessionStorage.setItem('kc_admin', '1');
-    $('#loginModal').classList.remove('open');
-    renderAdmin(); show('admin');
-  } else {
-    $('#lgErr').textContent = 'بيانات غلط.';
-  }
-}
-$('#adminExit').addEventListener('click', () => { sessionStorage.removeItem('kc_admin'); show('home'); });
+$('#adminExit').addEventListener('click', () => show('home'));
 
 let editId = null;
 function renderAdmin() {
@@ -592,6 +571,6 @@ if ('serviceWorker' in navigator) {
   const s = getStats(); s.visits = (s.visits || 0) + 1; if (!s.first) s.first = dkey(); saveStats(s);
   getStories();
   renderExList(); renderHome();
-  if (sessionStorage.getItem('kc_admin') === '1') { /* الجلسة مفتوحة */ }
   show('home');
 })();
+

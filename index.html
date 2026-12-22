@@ -290,15 +290,16 @@ hr.sep{border:none;border-top:1px solid rgba(255,255,255,.07);margin:16px 0}
       <div class="row" style="margin-top:16px">
         <button class="btn btn-ghost btn-sm" id="stReset">تصفير الإحصائيات</button>
       </div>
-      <p class="small-note" id="versionNote">الإصدار 1.0 — بياناتك على جهازك فقط.</p>
+      <p class="small-note" id="versionNote">الإصدار 1.1 — بياناتك على جهازك فقط.</p>
     </section>
 
     <!-- الأدمن -->
     <section class="screen" id="screen-admin">
-      <div class="row" style="justify-content:space-between;align-items:center;margin:6px 0 14px">
+      <div class="row" style="justify-content:space-between;align-items:center;margin:6px 0 4px">
         <button class="btn btn-ghost btn-sm" id="adminExit">→ خروج</button>
-        <span style="font-size:13px;color:var(--muted)">إدارة القصص</span>
+        <span style="font-size:13px;color:var(--gold2)">تعديل على جهازك</span>
       </div>
+      <p class="small-note" style="margin:0 0 14px">القصص والتعديلات هنا بتتخزن على الجهاز ده بس. مفيش حساب ولا سيرفر، فالتعديلات مش بتظهر عند أي حد تاني بيفتح التطبيق على جهاز تاني.</p>
       <div class="card">
         <div style="font-size:13px;color:var(--gold2);margin-bottom:8px">إحصائيات الاستخدام (محلية)</div>
         <div id="adminStats" style="font-size:13.5px"></div>
@@ -332,22 +333,9 @@ hr.sep{border:none;border-top:1px solid rgba(255,255,255,.07);margin:16px 0}
   </nav>
 </div>
 
-<!-- دخول مخفي -->
-<div class="modal" id="loginModal">
-  <div class="box">
-    <div style="font-size:16px;margin-bottom:14px;color:var(--gold2)">دخول</div>
-    <div class="field"><label>اسم المستخدم</label><input id="lgUser" autocapitalize="none" autocomplete="username"></div>
-    <div class="field"><label>كلمة المرور</label><input id="lgPass" type="password" autocomplete="current-password"></div>
-    <div class="row">
-      <button class="btn btn-gold btn-sm" id="lgGo">دخول</button>
-      <button class="btn btn-ghost btn-sm" id="lgCancel">إلغاء</button>
-    </div>
-    <div id="lgErr" style="color:#ff9b9b;font-size:12.5px;margin-top:10px"></div>
-  </div>
-</div>
-
 <div id="toast"></div>
-<script src="stories.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="stories.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
+
